@@ -1,0 +1,16 @@
+[Unit]
+Description=AgentOS MCP Gateway (stdio MCP -> Streamable HTTP)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=agent
+WorkingDirectory=/opt/agents/mcp-gateway
+ExecStart=/opt/agents/mcp-gateway/.venv/bin/python gateway.py
+Restart=always
+RestartSec=3
+Environment=PORT=8931
+
+[Install]
+WantedBy=multi-user.target
